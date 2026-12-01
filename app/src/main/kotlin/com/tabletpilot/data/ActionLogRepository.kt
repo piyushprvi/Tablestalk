@@ -24,5 +24,4 @@ object ActionLogRepository {
         _log.value = emptyList()
     }
 
-    fun getLog(): StateFlow<List<ActionLogEntry>> = log
 }

@@ -56,7 +56,7 @@ class MainViewModel : ViewModel() {
     private val _isLoading = MutableStateFlow(false)
     val isLoading: StateFlow<Boolean> = _isLoading.asStateFlow()
 
-    val actionLog: StateFlow<List<ActionLogEntry>> = ActionLogRepository.getLog()
+    val actionLog: StateFlow<List<ActionLogEntry>> = ActionLogRepository.log
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
 
     // Stored context for async ops (application context only — no leak)
