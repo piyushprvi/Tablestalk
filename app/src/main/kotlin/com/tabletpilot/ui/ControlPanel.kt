@@ -21,6 +21,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
@@ -482,16 +483,14 @@ private fun SettingsCard(
 
 // ── Scale modifier helper ────────────────────────────────────────────────────
 
-private fun Modifier.scale(scale: Float): Modifier = this.then(
-    androidx.compose.ui.layout.layout { measurable, constraints ->
-        val placeable = measurable.measure(constraints)
-        layout(
-            (placeable.width * scale).toInt(),
-            (placeable.height * scale).toInt()
-        ) {
-            val x = ((placeable.width * scale - placeable.width) / 2).toInt()
-            val y = ((placeable.height * scale - placeable.height) / 2).toInt()
-            placeable.placeRelative(x, y)
-        }
+private fun Modifier.scale(scale: Float): Modifier = this.layout { measurable, constraints ->
+    val placeable = measurable.measure(constraints)
+    layout(
+        (placeable.width * scale).toInt(),
+        (placeable.height * scale).toInt()
+    ) {
+        val x = ((placeable.width * scale - placeable.width) / 2).toInt()
+        val y = ((placeable.height * scale - placeable.height) / 2).toInt()
+        placeable.placeRelative(x, y)
     }
-)
+}
