@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.TabletPilot" parent="Theme.Material3.DayNight.NoActionBar">
-        <item name="android:windowSoftInputMode">adjustResize</item>
+    <!--
+        This is the Android window theme used before Compose draws the UI.
+        Material 3 styling for the app content is provided by TabletPilotTheme
+        in ui/theme/Theme.kt, so no XML Material Components theme is required.
+    -->
+    <style name="Theme.TabletPilot" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowActionModeOverlay">true</item>
     </style>
 </resources>
